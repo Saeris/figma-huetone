@@ -105,9 +105,9 @@ export default defineConfig(({ mode }) => {
           name: "figmaPluginMain",
           fileName: (): string => "code.js"
         },
-        rollupOptions: {
+        rolldownOptions: {
           // The sandbox has no module system at runtime; bundle everything.
-          output: { inlineDynamicImports: true }
+          output: { codeSplitting: false }
         }
       }
     };
@@ -126,7 +126,7 @@ export default defineConfig(({ mode }) => {
         // Inline everything: Figma's `ui` is a single HTML file.
         assetsInlineLimit: 100_000_000,
         chunkSizeWarningLimit: 100_000_000,
-        rollupOptions: { output: { inlineDynamicImports: true } }
+        rolldownOptions: { output: { codeSplitting: false } }
       }
     };
   }
