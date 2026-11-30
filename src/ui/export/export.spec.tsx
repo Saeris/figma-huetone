@@ -59,6 +59,7 @@ describe("exportPanel", () => {
         expect.stringContaining("--red-500:")
       )
     );
+    // oxlint-disable-next-line typescript/await-thenable -- false positive: jest-dom 6.9's `vitest` typings predate Vitest 5's two-parameter `Assertion<R, T>`, so `.resolves` matchers are not typed as returning a Promise; at runtime they do
     await expect(
       screen.findByRole("button", { name: "Copied!" })
     ).resolves.toBeInTheDocument();
