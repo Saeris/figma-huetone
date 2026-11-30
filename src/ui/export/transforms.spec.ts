@@ -49,7 +49,7 @@ describe("toCss", () => {
       .split("\n")
       .filter((l) => l.includes("--"))
       .map((l) => l.trim());
-    expect(lines).toEqual([...lines].sort((a, b) => a.localeCompare(b)));
+    expect(lines).toEqual(lines.toSorted((a, b) => a.localeCompare(b)));
   });
 });
 

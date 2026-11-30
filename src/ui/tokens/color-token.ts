@@ -28,11 +28,13 @@ const GAMUT_FROM_DTCG: Record<DtcgColorValue["colorSpace"], Gamut> = {
   "display-p3": "p3"
 };
 
+/** One 0–1 channel as a two-digit hex byte, clamped. */
+const channel = (n: number): string =>
+  Math.round(Math.min(1, Math.max(0, n)) * 255)
+    .toString(16)
+    .padStart(2, "0");
+
 const toHex = ({ r, g, b, a }: Rgb): string => {
-  const channel = (n: number): string =>
-    Math.round(Math.min(1, Math.max(0, n)) * 255)
-      .toString(16)
-      .padStart(2, "0");
   const base = `#${channel(r)}${channel(g)}${channel(b)}`;
   return a < 1 ? `${base}${channel(a)}` : base;
 };
