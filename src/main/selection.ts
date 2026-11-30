@@ -72,7 +72,7 @@ export const selectionContrast = (): SelectionContrast | null => {
   if (selection.length === 0) return null;
 
   // Foreground: the last selected node with a solid fill.
-  const fgNode = [...selection].reverse().find((n) => solidFill(n.fills));
+  const fgNode = selection.findLast((n) => solidFill(n.fills));
   if (!fgNode) return null;
   const foreground = asColor(fgNode);
   if (!foreground) return null;
