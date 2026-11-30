@@ -38,28 +38,42 @@ export default defineConfig(({ mode }) => {
       include: ["src/**/*.{test,spec}.{ts,tsx}"],
       exclude: ["**/node_modules/**", "**/dist/**"],
       environment: "node",
-      passWithNoTests: true
+      passWithNoTests: true,
+      // Vitest v4 compatibility: preserve mock call history.
+      // Remove after tests no longer rely on calls from setup or earlier tests.
+      // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
+      // https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
+      clearMocks: false
     },
     // Orchestration: `vp run build` / `vp run dev`. See file header.
     run: {
       tasks: {
         // Defined so `build` can `dependsOn` it (dependsOn references tasks, not
         // bare commands). Lints before producing release artifacts.
-        lint: { command: "vp lint", input: ["src/**", "vite.config.ts"] },
+        lint: {
+          command: "vp lint",
+          cache: { input: ["src/**", "vite.config.ts"] }
+        },
         "build:main": {
           command: "vp build --mode main",
-          input: ["src/main/**", "src/ipc/**", "vite.config.ts"],
-          output: ["dist/code.js"]
+          cache: {
+            input: ["src/main/**", "src/ipc/**", "vite.config.ts"],
+            output: ["dist/code.js"]
+          }
         },
         "build:ui": {
           command: "vp build --mode ui",
-          input: ["src/ui/**", "src/ipc/**", "vite.config.ts"],
-          output: ["dist/index.html"]
+          cache: {
+            input: ["src/ui/**", "src/ipc/**", "vite.config.ts"],
+            output: ["dist/index.html"]
+          }
         },
         manifest: {
           command: "node ./scripts/manifest.mjs",
-          input: ["figma.manifest.ts", "scripts/manifest.mjs"],
-          output: ["dist/manifest.json"]
+          cache: {
+            input: ["figma.manifest.ts", "scripts/manifest.mjs"],
+            output: ["dist/manifest.json"]
+          }
         },
         // The orchestrated production build: both passes + manifest, in order.
         build: {
@@ -91,9 +105,9 @@ export default defineConfig(({ mode }) => {
           name: "figmaPluginMain",
           fileName: (): string => "code.js"
         },
-        rollupOptions: {
+        rolldownOptions: {
           // The sandbox has no module system at runtime; bundle everything.
-          output: { inlineDynamicImports: true }
+          output: { codeSplitting: false }
         }
       }
     };
@@ -112,7 +126,7 @@ export default defineConfig(({ mode }) => {
         // Inline everything: Figma's `ui` is a single HTML file.
         assetsInlineLimit: 100_000_000,
         chunkSizeWarningLimit: 100_000_000,
-        rollupOptions: { output: { inlineDynamicImports: true } }
+        rolldownOptions: { output: { codeSplitting: false } }
       }
     };
   }

@@ -10,7 +10,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { getQuickJS, type QuickJSContext } from "quickjs-emscripten";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
@@ -152,7 +152,7 @@ describe("dist/code.js boots and runs in QuickJS", () => {
         output: { tree: Record<string, unknown> };
       };
     };
-    expect(typeof result.collection.collectionId).toBe("string");
+    expect(result.collection.collectionId).toBeTypeOf("string");
     expect(result.edit.ok).toBe(true);
     // The edited token round-tripped back into the DTCG tree with its okLCH source.
     const tree = result.edit.output.tree as {

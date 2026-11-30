@@ -5,7 +5,7 @@
  * Pure — no DOM.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { colorTokenFromOklch } from "../tokens/index.js";
 import type { TokenGroup } from "../tokens/index.js";
 import type { Oklch } from "../color/index.js";
@@ -49,7 +49,7 @@ describe("toCss", () => {
       .split("\n")
       .filter((l) => l.includes("--"))
       .map((l) => l.trim());
-    expect(lines).toEqual([...lines].sort((a, b) => a.localeCompare(b)));
+    expect(lines).toEqual(lines.toSorted((a, b) => a.localeCompare(b)));
   });
 });
 

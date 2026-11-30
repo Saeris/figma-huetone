@@ -6,7 +6,7 @@
  * yield no usable pair return null. No real Figma, no DOM.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { selectionContrast } from "./selection.js";
 
 interface RGB {

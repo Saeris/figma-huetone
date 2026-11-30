@@ -6,7 +6,7 @@
  * The fake models only what `palette.ts` touches: collections with a plugin-data marker + default mode, and color variables with `valuesByMode`, `codeSyntax`, `setValueForMode`, `setVariableCodeSyntax`. No real Figma, no DOM — pure Node.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   formatOklch,
   type Oklch,
@@ -79,14 +79,14 @@ const installFigmaFake = (): { profile: "SRGB" | "DISPLAY_P3" } => {
       }
     },
     variables: {
-      getLocalVariableCollectionsAsync: async (): Promise<FakeCollection[]> =>
-        Promise.resolve([...collections.values()]),
+      getLocalVariableCollectionsAsync: async (): Promise<FakeCollection[]> => [
+        ...collections.values()
+      ],
       getVariableCollectionByIdAsync: async (
         id: string
-      ): Promise<FakeCollection | null> =>
-        Promise.resolve(collections.get(id) ?? null),
+      ): Promise<FakeCollection | null> => collections.get(id) ?? null,
       getVariableByIdAsync: async (id: string): Promise<FakeVariable | null> =>
-        Promise.resolve(variables.get(id) ?? null),
+        variables.get(id) ?? null,
       createVariableCollection: (name: string): FakeCollection => {
         const id = `col-${++counter}`;
         const pluginData: Record<string, string> = {};
@@ -238,7 +238,7 @@ describe("okLCH lossless round-trip through Figma", () => {
 
     const tree = await readTokens(collection);
     const red = tree.red as TokenGroup;
-    expect(Object.keys(red).sort()).toEqual(["500", "600"]);
+    expect(Object.keys(red).toSorted()).toEqual(["500", "600"]);
   });
 
   it("re-uses (not duplicates) a variable when editing an existing path", async () => {
@@ -262,35 +262,35 @@ describe("okLCH lossless round-trip through Figma", () => {
   });
 });
 
+const seed = async (): Promise<VariableCollection> => {
+  const collection = await ensurePaletteCollection("Huetone Base");
+  const write = async (path: string[]): Promise<void> =>
+    applyEdit(collection, {
+      path,
+      rgba: { r: 0.5, g: 0.5, b: 0.5, a: 1 },
+      oklch: "oklch(0.6 0.1 200)"
+    });
+  await write(["red", "100"]);
+  await write(["red", "500"]);
+  await write(["blue", "100"]);
+  await write(["blue", "500"]);
+  return collection;
+};
+
+const groups = (tree: TokenGroup): string[] =>
+  Object.keys(tree).filter((k) => !k.startsWith("$"));
+
 describe("axis operations", () => {
   beforeEach(installFigmaFake);
   afterEach(uninstallFigmaFake);
-
-  const seed = async (): Promise<VariableCollection> => {
-    const collection = await ensurePaletteCollection("Huetone Base");
-    const write = async (path: string[]): Promise<void> =>
-      applyEdit(collection, {
-        path,
-        rgba: { r: 0.5, g: 0.5, b: 0.5, a: 1 },
-        oklch: "oklch(0.6 0.1 200)"
-      });
-    await write(["red", "100"]);
-    await write(["red", "500"]);
-    await write(["blue", "100"]);
-    await write(["blue", "500"]);
-    return collection;
-  };
-
-  const groups = (tree: TokenGroup): string[] =>
-    Object.keys(tree).filter((k) => !k.startsWith("$"));
 
   it("renames a group across all its scales", async () => {
     const collection = await seed();
     await renameGroup(collection, "red", "crimson");
     const tree = await readTokens(collection);
-    expect(groups(tree).sort()).toEqual(["blue", "crimson"]);
+    expect(groups(tree).toSorted()).toEqual(["blue", "crimson"]);
     // The scales moved with the group.
-    expect(Object.keys(tree.crimson as TokenGroup).sort()).toEqual([
+    expect(Object.keys(tree.crimson as TokenGroup).toSorted()).toEqual([
       "100",
       "500"
     ]);
@@ -300,8 +300,14 @@ describe("axis operations", () => {
     const collection = await seed();
     await renameScale(collection, "500", "550");
     const tree = await readTokens(collection);
-    expect(Object.keys(tree.red as TokenGroup).sort()).toEqual(["100", "550"]);
-    expect(Object.keys(tree.blue as TokenGroup).sort()).toEqual(["100", "550"]);
+    expect(Object.keys(tree.red as TokenGroup).toSorted()).toEqual([
+      "100",
+      "550"
+    ]);
+    expect(Object.keys(tree.blue as TokenGroup).toSorted()).toEqual([
+      "100",
+      "550"
+    ]);
   });
 
   it("removes a group and all its variables", async () => {
@@ -324,6 +330,6 @@ describe("axis operations", () => {
     const collection = await seed();
     await renameGroup(collection, "green", "lime");
     const tree = await readTokens(collection);
-    expect(groups(tree).sort()).toEqual(["blue", "red"]);
+    expect(groups(tree).toSorted()).toEqual(["blue", "red"]);
   });
 });

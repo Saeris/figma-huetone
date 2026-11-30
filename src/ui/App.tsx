@@ -72,11 +72,15 @@ const writeSeed = async (gamut: Gamut): Promise<TokenTree> => {
   let tree: TokenTree = { $type: "color" };
   for (const [group, ramp] of Object.entries(seed)) {
     for (const [scale, color] of Object.entries(ramp)) {
+      // oxlint-disable-next-line no-await-in-loop -- sequential on purpose: each write returns the refreshed tree, and only the last reply is guaranteed to contain every write
       tree = await writeToken([group, scale], color, gamut);
     }
   }
   return tree;
 };
+
+/** The neutral mid-tone swatch that seeds each cell of a newly added row or column. */
+const seedSwatch = (): Oklch => ({ l: 0.6, c: 0.02, h: 0 });
 
 const isEmpty = (tree: TokenTree): boolean =>
   Object.keys(tree).filter((k) => !k.startsWith("$")).length === 0;
@@ -157,14 +161,13 @@ export const App = (): JSX.Element => {
     []
   );
 
-  const seedSwatch = (): Oklch => ({ l: 0.6, c: 0.02, h: 0 });
-
   const addGroup = useCallback(
     (name: string): void => {
       if (!palette) return;
       void (async (): Promise<void> => {
         let next: TokenTree | null = null;
         for (const scale of palette.scales) {
+          // oxlint-disable-next-line no-await-in-loop -- sequential on purpose: each write returns the refreshed tree, and only the last reply is guaranteed to contain every write
           next = await writeToken([name, scale], seedSwatch(), gamut);
         }
         if (next) setTree(next);
@@ -179,6 +182,7 @@ export const App = (): JSX.Element => {
       void (async (): Promise<void> => {
         let next: TokenTree | null = null;
         for (const ramp of palette.ramps) {
+          // oxlint-disable-next-line no-await-in-loop -- sequential on purpose: each write returns the refreshed tree, and only the last reply is guaranteed to contain every write
           next = await writeToken([ramp.group, scale], seedSwatch(), gamut);
         }
         if (next) setTree(next);

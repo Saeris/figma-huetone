@@ -45,7 +45,7 @@ const isEnvelope = (value: unknown): value is Envelope =>
   typeof value === "object" &&
   value !== null &&
   "kind" in value &&
-  typeof (value as { kind: unknown }).kind === "string";
+  typeof value.kind === "string";
 
 /**
  * The transport pair built over a {@link Channel}: `request` performs a typed
@@ -123,7 +123,11 @@ export const createTransport = (channel: Channel): Transport => {
         const listeners = eventListeners.get(envelope.name);
         if (!listeners) return;
         for (const listener of listeners) listener(envelope.payload);
-        return;
+        break;
+      }
+      default: {
+        // An unknown `kind` from a foreign or newer sender — ignore it.
+        break;
       }
     }
   });

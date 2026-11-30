@@ -66,7 +66,7 @@ export const toCss = (tree: TokenTree): string => {
       ([path, token]) =>
         `  --${path.join("-")}: ${formatOklch(tokenOklch(token))};`
     )
-    .sort((a, b) => a.localeCompare(b));
+    .toSorted((a, b) => a.localeCompare(b));
   return `:root {\n${decls.join("\n")}\n}\n`;
 };
 

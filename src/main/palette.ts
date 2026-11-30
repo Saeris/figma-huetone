@@ -63,9 +63,9 @@ const parseOklchTriple = (
   css: string | undefined
 ): [number, number, number] | null => {
   if (!css) return null;
-  const match = /^oklch\(\s*([^)]+)\)$/iu.exec(css.trim());
-  if (!match) return null;
-  const body = match[1].split("/")[0].trim();
+  const match = /^oklch\(\s*(?<body>[^)]+)\)$/iu.exec(css.trim());
+  if (!match?.groups) return null;
+  const body = match.groups.body.split("/")[0].trim();
   const parts = body.split(/\s+/u).map(Number);
   if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return null;
   return [parts[0], parts[1], parts[2]];
@@ -108,6 +108,8 @@ const setAtPath = (
   path: string[],
   token: ColorToken
 ): void => {
+  const leaf = path.at(-1);
+  if (leaf === undefined) return;
   let group = tree;
   for (const segment of path.slice(0, -1)) {
     const next = group[segment];
@@ -119,8 +121,18 @@ const setAtPath = (
       group = created;
     }
   }
-  group[path[path.length - 1]] = token;
+  group[leaf] = token;
 };
+
+/** Every variable in the collection, in `variableIds` order (`null` for a dangling id). */
+const variablesOf = async (
+  collection: VariableCollection
+): Promise<Array<Variable | null>> =>
+  Promise.all(
+    collection.variableIds.map(async (id) =>
+      figma.variables.getVariableByIdAsync(id)
+    )
+  );
 
 /**
  * Project a managed collection's color variables into a canonical DTCG tree for `modeId` (defaults to the collection's default mode). Variable names like `red/500` become nested groups (`{ red: { "500": <token> } }`).
@@ -130,8 +142,8 @@ export const readTokens = async (
   modeId: string = collection.defaultModeId
 ): Promise<TokenTree> => {
   const tree: TokenGroup = { $type: "color" };
-  for (const id of collection.variableIds) {
-    const variable = await figma.variables.getVariableByIdAsync(id);
+  const variables = await variablesOf(collection);
+  for (const variable of variables) {
     if (variable?.resolvedType !== "COLOR") continue;
     const token = colorTokenFor(variable, modeId);
     if (token) setAtPath(tree, variable.name.split(NAME_SEP), token);
@@ -143,11 +155,8 @@ const findVariableByName = async (
   collection: VariableCollection,
   name: string
 ): Promise<Variable | null> => {
-  for (const id of collection.variableIds) {
-    const variable = await figma.variables.getVariableByIdAsync(id);
-    if (variable?.name === name) return variable;
-  }
-  return null;
+  const variables = await variablesOf(collection);
+  return variables.find((variable) => variable?.name === name) ?? null;
 };
 
 /**
@@ -172,14 +181,12 @@ export const applyEdit = async (
 const colorVariablesWithPath = async (
   collection: VariableCollection
 ): Promise<Array<{ variable: Variable; path: string[] }>> => {
-  const result: Array<{ variable: Variable; path: string[] }> = [];
-  for (const id of collection.variableIds) {
-    const variable = await figma.variables.getVariableByIdAsync(id);
-    if (variable?.resolvedType === "COLOR") {
-      result.push({ variable, path: variable.name.split(NAME_SEP) });
-    }
-  }
-  return result;
+  const variables = await variablesOf(collection);
+  return variables
+    .filter(
+      (variable): variable is Variable => variable?.resolvedType === "COLOR"
+    )
+    .map((variable) => ({ variable, path: variable.name.split(NAME_SEP) }));
 };
 
 /**
@@ -208,7 +215,7 @@ export const renameScale = async (
   to: string
 ): Promise<void> => {
   for (const { variable, path } of await colorVariablesWithPath(collection)) {
-    if (path[path.length - 1] === from) {
+    if (path.at(-1) === from) {
       variable.name = [...path.slice(0, -1), to].join(NAME_SEP);
     }
   }
@@ -230,6 +237,6 @@ export const removeScale = async (
   scale: string
 ): Promise<void> => {
   for (const { variable, path } of await colorVariablesWithPath(collection)) {
-    if (path[path.length - 1] === scale) variable.remove();
+    if (path.at(-1) === scale) variable.remove();
   }
 };

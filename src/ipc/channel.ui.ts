@@ -8,7 +8,7 @@
 
 import { uiBridgeOver, type UiBridge } from "./bridge.js";
 import { toSubscription, type Subscription } from "./disposable.js";
-import type { Channel, Envelope } from "./transport.js";
+import type { Channel } from "./transport.js";
 
 /** Build the {@link Channel} for the UI iframe over `window` / `parent`. */
 export const uiChannel = (): Channel => ({
@@ -25,7 +25,7 @@ export const uiChannel = (): Channel => ({
         data !== null &&
         "pluginMessage" in data
       ) {
-        listener((data as { pluginMessage: unknown }).pluginMessage);
+        listener(data.pluginMessage);
       }
     };
     window.addEventListener("message", handler);

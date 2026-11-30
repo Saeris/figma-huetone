@@ -60,7 +60,7 @@ const childTokens = (group: TokenGroup): Array<[string, ColorToken]> =>
  * gives the familiar Tailwind/Radix column order without configuration.
  */
 const orderKeys = (keys: Iterable<string>): string[] =>
-  [...new Set(keys)].sort((a, b) => {
+  [...new Set(keys)].toSorted((a, b) => {
     const na = Number(a);
     const nb = Number(b);
     const aNum = !Number.isNaN(na);

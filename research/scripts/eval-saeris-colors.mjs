@@ -43,22 +43,25 @@ const CHROMATIC = [
 ];
 const SHADES = ["300", "500", "700"];
 
+// `--hue-500: oklch(...);` but NOT `--hue-a500` — the [a-z]+- prefix then a
+// bare digit group means the "a" of an alpha var would be consumed by the
+// hue, leaving "a500" which fails the \d+ step match. Verified against reds.
+const grab = (src) => {
+  const out = {};
+  for (const m of src.matchAll(
+    /--[a-z]+-(?<step>\d+):\s*(?<value>oklch\([^;]+\));/g
+  )) {
+    out[m.groups.step] = m.groups.value;
+  }
+  return out;
+};
+
 // Parse one color's CSS into { light: {step: oklch}, dark: {step: oklch} },
 // taking only solid steps (not alpha) and only the sRGB oklch() declarations.
 function parseColorCss(css) {
   const darkIdx = css.indexOf("&.dark");
   const lightSrc = darkIdx >= 0 ? css.slice(0, darkIdx) : css;
   const darkSrc = darkIdx >= 0 ? css.slice(darkIdx) : "";
-  // `--hue-500: oklch(...);` but NOT `--hue-a500` — the [a-z]+- prefix then a
-  // bare digit group means the "a" of an alpha var would be consumed by the
-  // hue, leaving "a500" which fails the \d+ step match. Verified against reds.
-  const grab = (src) => {
-    const out = {};
-    for (const m of src.matchAll(/--[a-z]+-(\d+):\s*(oklch\([^;]+\));/g)) {
-      out[m[1]] = m[2];
-    }
-    return out;
-  };
   return { light: grab(lightSrc), dark: grab(darkSrc) };
 }
 

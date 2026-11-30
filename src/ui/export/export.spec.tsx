@@ -8,7 +8,7 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { colorTokenFromOklch, type TokenGroup } from "../tokens/index.js";
@@ -43,9 +43,7 @@ describe("exportPanel", () => {
   });
 
   it("copies the current output to the clipboard", async () => {
-    const writeText = vi.fn<(text: string) => Promise<void>>(async () =>
-      Promise.resolve()
-    );
+    const writeText = vi.fn<(text: string) => Promise<void>>(async () => {});
     const user = userEvent.setup();
     // Define our clipboard mock AFTER setup() — user-event installs its own stub on
     // setup, and jsdom's navigator.clipboard is otherwise getter-only.
@@ -61,6 +59,7 @@ describe("exportPanel", () => {
         expect.stringContaining("--red-500:")
       )
     );
+    // oxlint-disable-next-line typescript/await-thenable -- false positive: jest-dom 6.9's `vitest` typings predate Vitest 5's two-parameter `Assertion<R, T>`, so `.resolves` matchers are not typed as returning a Promise; at runtime they do
     await expect(
       screen.findByRole("button", { name: "Copied!" })
     ).resolves.toBeInTheDocument();
