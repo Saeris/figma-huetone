@@ -7,7 +7,7 @@
  * - APCA is signed/polarity-sensitive and WCAG is a symmetric ratio — the two measures we must never conflate.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import {
   apca,
   formatOklch,

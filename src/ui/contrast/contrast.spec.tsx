@@ -10,7 +10,7 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import type { Oklch } from "../color/index.js";
 import { ContrastDisplay } from "./ContrastDisplay.js";

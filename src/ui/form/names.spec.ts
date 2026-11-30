@@ -4,7 +4,7 @@
  * Why it matters: a wrong path string silently detaches a field. The proxy exists so that can't happen — `names.swatch.l` is both type-checked and coerces to the exact string RHF expects, and a schema rename cascades via VSCode "rename symbol".
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { createNames, toName } from "./names.js";
 
 interface Sample {

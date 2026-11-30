@@ -6,7 +6,7 @@
  * `$extensions`). Pure data — no DOM.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { colorTokenFromOklch } from "../tokens/index.js";
 import type { TokenGroup } from "../tokens/index.js";
 import type { Oklch } from "../color/index.js";

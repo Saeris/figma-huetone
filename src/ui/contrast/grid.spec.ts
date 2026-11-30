@@ -5,7 +5,7 @@
  * context only shifts the pass/fail thresholds (not the pair-intrinsic Lc). Pure.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import type { Oklch } from "../color/index.js";
 import { contrastGrid, type GridColor } from "./grid.js";
 

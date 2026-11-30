@@ -15,7 +15,7 @@
  * adapter in `transport.ts`, not contract logic — so it lives outside these tests.)
  */
 
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { mainBridgeOver, uiBridgeOver } from "../ipc/bridge.js";
 import { asyncSignal, eventSignal, subscribe } from "../ipc/signals.js";
 import type { SelectionContrast } from "../ipc/contract.js";

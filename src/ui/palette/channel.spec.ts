@@ -5,7 +5,7 @@
  * correctly flags in- vs out-of-gamut points. Pure — no DOM.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { inGamut, maxChroma, type Oklch } from "../color/index.js";
 import {
   CHANNEL_DOMAIN,

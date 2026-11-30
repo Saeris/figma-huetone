@@ -6,7 +6,7 @@
  * tier labels bucket Lc correctly. Pure — no DOM.
  */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { contrastTier, minFontSize, NEVER, passesAPCA } from "./fontLookup.js";
 
 describe("minFontSize", () => {

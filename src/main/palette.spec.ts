@@ -6,7 +6,7 @@
  * The fake models only what `palette.ts` touches: collections with a plugin-data marker + default mode, and color variables with `valuesByMode`, `codeSyntax`, `setValueForMode`, `setVariableCodeSyntax`. No real Figma, no DOM — pure Node.
  */
 
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   formatOklch,
   type Oklch,

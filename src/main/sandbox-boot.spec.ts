@@ -10,7 +10,7 @@ import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { getQuickJS, type QuickJSContext } from "quickjs-emscripten";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
