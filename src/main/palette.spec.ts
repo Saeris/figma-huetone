@@ -79,14 +79,14 @@ const installFigmaFake = (): { profile: "SRGB" | "DISPLAY_P3" } => {
       }
     },
     variables: {
-      getLocalVariableCollectionsAsync: async (): Promise<FakeCollection[]> =>
-        Promise.resolve([...collections.values()]),
+      getLocalVariableCollectionsAsync: async (): Promise<FakeCollection[]> => [
+        ...collections.values()
+      ],
       getVariableCollectionByIdAsync: async (
         id: string
-      ): Promise<FakeCollection | null> =>
-        Promise.resolve(collections.get(id) ?? null),
+      ): Promise<FakeCollection | null> => collections.get(id) ?? null,
       getVariableByIdAsync: async (id: string): Promise<FakeVariable | null> =>
-        Promise.resolve(variables.get(id) ?? null),
+        variables.get(id) ?? null,
       createVariableCollection: (name: string): FakeCollection => {
         const id = `col-${++counter}`;
         const pluginData: Record<string, string> = {};

@@ -152,7 +152,7 @@ describe("dist/code.js boots and runs in QuickJS", () => {
         output: { tree: Record<string, unknown> };
       };
     };
-    expect(typeof result.collection.collectionId).toBe("string");
+    expect(result.collection.collectionId).toBeTypeOf("string");
     expect(result.edit.ok).toBe(true);
     // The edited token round-tripped back into the DTCG tree with its okLCH source.
     const tree = result.edit.output.tree as {

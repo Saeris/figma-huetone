@@ -119,7 +119,7 @@ const setAtPath = (
       group = created;
     }
   }
-  group[path[path.length - 1]] = token;
+  group[path.at(-1)] = token;
 };
 
 /**
@@ -208,7 +208,7 @@ export const renameScale = async (
   to: string
 ): Promise<void> => {
   for (const { variable, path } of await colorVariablesWithPath(collection)) {
-    if (path[path.length - 1] === from) {
+    if (path.at(-1) === from) {
       variable.name = [...path.slice(0, -1), to].join(NAME_SEP);
     }
   }
@@ -230,6 +230,6 @@ export const removeScale = async (
   scale: string
 ): Promise<void> => {
   for (const { variable, path } of await colorVariablesWithPath(collection)) {
-    if (path[path.length - 1] === scale) variable.remove();
+    if (path.at(-1) === scale) variable.remove();
   }
 };

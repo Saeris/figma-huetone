@@ -65,7 +65,7 @@ export const Form = <T extends FieldValues>({
   ...formProps
 }: FormProps<T>): JSX.Element => (
   <FormProvider {...form}>
-    <NamesContext.Provider value={form.names as FieldNames<FieldValues>}>
+    <NamesContext.Provider value={form.names}>
       <form
         onSubmit={
           onSubmit

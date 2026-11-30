@@ -73,7 +73,7 @@ describe("form composition", () => {
     await user.type(screen.getByLabelText("Label"), "Primary");
     await user.click(screen.getByRole("button", { name: "Save" }));
 
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit.mock.calls[0][0]).toEqual({
       label: "Primary",
       swatch: { l: 0.5 }
@@ -105,7 +105,7 @@ describe("form composition", () => {
     await user.type(lightness, "0.8");
     await user.click(screen.getByRole("button", { name: "Save" }));
 
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit.mock.calls[0][0].swatch.l).toBe(0.8);
   });
 });

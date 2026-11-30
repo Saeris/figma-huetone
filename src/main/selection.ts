@@ -50,7 +50,7 @@ const ancestorBackground = (node: FillableNode): SelectionColor | null => {
   while (current) {
     const color = asColor(current);
     if (color) return color;
-    current = current.parent as FillableNode | null | undefined;
+    current = current.parent;
   }
   return null;
 };

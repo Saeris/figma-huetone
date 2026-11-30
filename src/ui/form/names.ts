@@ -88,8 +88,7 @@ export const createNames = <T extends FieldValues>(): FieldNames<T> =>
  *
  * Accepts a literal `Path<T>` too (returns it unchanged), so call sites can pass either `form.names.x` or a string literal.
  */
-export const toName = <T extends FieldValues>(node: Path<T>): Path<T> => {
+export const toName = <T extends FieldValues>(node: Path<T>): Path<T> =>
   // A `names` node is a Proxy that string-coerces to its path; a literal is already a string. Coercing handles both — and the Proxy's own `[PATH]` is consulted via its `Symbol.toPrimitive`/`toString` trap.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- proxy seam (see createNames): the runtime value is a path string (literal or proxy-coerced).
-  return `${node}` as Path<T>;
-};
+  `${node}` as Path<T>;

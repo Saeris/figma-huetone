@@ -43,9 +43,7 @@ describe("exportPanel", () => {
   });
 
   it("copies the current output to the clipboard", async () => {
-    const writeText = vi.fn<(text: string) => Promise<void>>(async () =>
-      Promise.resolve()
-    );
+    const writeText = vi.fn<(text: string) => Promise<void>>(async () => {});
     const user = userEvent.setup();
     // Define our clipboard mock AFTER setup() — user-event installs its own stub on
     // setup, and jsdom's navigator.clipboard is otherwise getter-only.
