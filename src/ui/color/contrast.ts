@@ -1,7 +1,7 @@
 /**
  * Contrast — APCA (Lc) and WCAG 2.x, computed from okLCH pairs.
  *
- * The two are fundamentally different measures and we never blend or average them (SPEC §2.5; CLAUDE Rule 7): APCA returns a *signed* lightness contrast (Lc, roughly ±108, sign = polarity) whose meaning depends on font size + weight; WCAG returns a *ratio* (1–21) compared against flat thresholds. We expose both, clearly separated, and leave the typography lookup (Lc → pass/fail per size and weight) to a later phase's font-lookup table.
+ * The two are fundamentally different measures and we never blend or average them (SPEC §2.5): APCA returns a *signed* lightness contrast (Lc, roughly ±108, sign = polarity) whose meaning depends on font size + weight; WCAG returns a *ratio* (1–21) compared against flat thresholds. We expose both, clearly separated, and leave the typography lookup (Lc → pass/fail per size and weight) to a later phase's font-lookup table.
  *
  * colorjs.io provides both algorithms directly, so we don't vendor `apca-w3`.
  */
