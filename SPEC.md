@@ -85,7 +85,7 @@ Sources: `Myndex/apca-w3`, APCA Readability Criterion (readtech.org/ARC).
   - **Lc 45** — large/headline text (36px/400 or 24px/bold).
   - **Lc 30** — non-text (UI elements, borders).
   - **Lc 15** — incidental / disabled.
-- **WCAG 2.x** (flat 4.5:1 normal, 3:1 large/UI) is also computed, for teams that still certify against AA. We show **both**, clearly labeled, and never average them (per `CLAUDE.md` Rule 7).
+- **WCAG 2.x** (flat 4.5:1 normal, 3:1 large/UI) is also computed, for teams that still certify against AA. We show **both**, clearly labeled, and never average them, because they measure different things.
 - **Implementation:** colorjs.io provides both APCA and WCAG21 (§2.9), so we don't separately depend on `apca-w3`. The **font-lookup table** (Lc → min size/weight) is _data_, not algorithm — we vendor it as a small typed table in `src/ui`.
 
 ### 2.6 contrast.tools — the grid
